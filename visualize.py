@@ -1,3 +1,4 @@
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -29,6 +30,13 @@ def visualize_losses(model_name: str) -> None:
     plt.ylabel("Loss")
     plt.legend(loc="upper right")
     plt.savefig(f"model_weights/model_losses/{model_name}_losses.png", dpi=150)
+
+def visualize_cofusion_matrix(model_name: str, true_labels: list[float], pred_labels: list[float], label_dict: dict):
+    cm = confusion_matrix(true_labels, pred_labels, labels=list(label_dict.values()))
+    cm_display = ConfusionMatrixDisplay(cm, display_labels=list(label_dict.keys()))
+    cm_display.plot()
+    plt.title(f"Confusion Matrix - {model_name}")
+    plt.savefig(f"model_weights/model_losses/{model_name}_conf_mtx.png", dpi=150)
 
 if __name__ == "__main__":
     model_name = "rn34_0.1_0.9"
