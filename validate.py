@@ -57,7 +57,6 @@ if __name__ == "__main__":
         _, max_idx = torch.max(logits, dim=1)
         true_labels.append(label.item())
         pred_labels.append(max_idx.item())
-        print(label.item(), max_idx.item())
 
     # Calculate loss
     val_loss = running_loss / len(val_dataloader)
