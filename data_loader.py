@@ -16,7 +16,17 @@ test_transform = transforms.Compose([
 ])
 
 
-def data_loader(path, batch_size=32):
+def data_loader(path: str, batch_size: int = 32) -> tuple[DataLoader, DataLoader]:
+    """
+    Makes data loaders for training and testing.
+
+    Args:
+        path: path to the root directory of the dataset.
+        batch_size: batch size for the data loaders
+
+    Return:
+        A tuple of data loaders. One for training and one for testing.
+    """
     splits_paths = {"train": "", "test": ""}
     for split in list(splits_paths.keys()):
         splits_paths[split] = os.path.join(path, split)

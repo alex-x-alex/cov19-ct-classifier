@@ -1,7 +1,32 @@
 import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+from torch.optim import Optimizer
 
 
-def train(model, train_loader, test_loader, optimizer, criterion, epochs, device):
+def train(model: nn.Module,
+          train_loader: DataLoader,
+          test_loader: DataLoader,
+          optimizer: Optimizer,
+          criterion: nn.Module,
+          epochs: int,
+          device: torch.devic
+          ) -> tuple[torch.nn.Module, list[float], list[float]]:
+    """
+    Trains the model.
+
+    Args:
+        model: the model to train.
+        train_loader: the data loader for the training data.
+        test_loader: the data loader for the testing data.
+        optimizer: the optimization algorithm.
+        criterion: the loss function.
+        epochs: number of epochs.
+        device: the device the model is placed on for training.
+
+    Returns:
+        The trained model as well as lists with the training and testing losses per epoch.
+    """
 
     train_loss = []
     test_loss = []
