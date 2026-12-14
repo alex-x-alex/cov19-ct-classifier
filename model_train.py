@@ -10,7 +10,7 @@ def train(model: nn.Module,
           optimizer: Optimizer,
           criterion: nn.Module,
           epochs: int,
-          device: torch.devic
+          device: torch.device
           ) -> tuple[torch.nn.Module, list[float], list[float]]:
     """
     Trains the model.

@@ -49,8 +49,12 @@ if __name__ == '__main__':
                                                      device=device)
 
     # Save
+    model_save_dict = {
+        "state_dict": model_trained.state_dict(),
+        "class_to_idx": train_dataloader.dataset.class_to_idx
+    }
     os.makedirs(name=os.path.dirname(model_losses_path), exist_ok=True)
-    torch.save(obj=model_trained.state_dict(), f=model_save_path)
+    torch.save(obj=model_save_dict, f=model_save_path)
     with open(file=model_losses_path, mode="w") as f:
         for loss in train_losses:
             f.write(f"{loss}\n")
