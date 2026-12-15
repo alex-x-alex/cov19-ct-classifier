@@ -9,7 +9,7 @@ def visualize_losses(model_name: str) -> None:
     Args:
         model_name: The name of the model to visualize the losses from.
 
-    Return:
+    Returns:
         None
     """
     # Read Loss-file
@@ -50,7 +50,7 @@ def visualize_cofusion_matrix(model_name: str, true_labels: list[float], pred_la
         pred_labels: List of the predicted labels by the model.
         label_dict: Dictionary containing the class name as key and the numeric label as value.
 
-    Return:
+    Returns:
         None
     """
 

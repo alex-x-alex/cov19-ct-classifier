@@ -13,7 +13,7 @@ def create_split_data(data_path_from: str, data_path_to: str, data_split: dict) 
         data_path_to: Path to the root of the data split.
         data_split: The percentage share for train/test/validation.
 
-    Return:
+    Returns:
         None
     """
 

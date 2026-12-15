@@ -13,7 +13,7 @@ def predict(img_path: str, model_name: str = "rn34_0.1_0.9_50") -> tuple[str, fl
         img_path: path to the image.
         model_name: name of the model to use. Defaults to "rn34_0.1_0.9_50"
 
-    Return:
+    Returns:
         A tuple containing the predicted class label, the certainty and the image itself.
     """
 

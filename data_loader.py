@@ -24,7 +24,7 @@ def data_loader(path: str, batch_size: int = 32) -> tuple[DataLoader, DataLoader
         path: path to the root directory of the dataset.
         batch_size: batch size for the data loaders
 
-    Return:
+    Returns:
         A tuple of data loaders. One for training and one for testing.
     """
     splits_paths = {"train": "", "test": ""}

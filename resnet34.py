@@ -3,7 +3,14 @@ import torch.nn as nn
 from resnetbasicblock import ResNetBasicBlock as rnbb
 
 class ResNet34(nn.Module):
-    def __init__(self):
+    """
+    Full implementation of the ResNet-34 architecture from the paper 'Deep Residual Learning for Image Recognition'
+    by He et al. 2015. adapted for the three classes NiCT, nCT and pCT.
+    """
+    def __init__(self) -> None:
+        """
+        Initializes the ResNet with the ResNet-34 architecture.
+        """
         super().__init__()
         # conv1
         self.conv1 = nn.Conv2d(in_channels=3, out_channels=64, kernel_size=7, stride=2, padding=3)
@@ -37,7 +44,16 @@ class ResNet34(nn.Module):
         # Softmax
         #self.dropout = nn.Softmax(dim=1)       Removed bc CrossEntropyLoss in TrainingLoop
 
-    def forward(self, x):
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Forward pass of the resNet-34 model.
+
+        Args:
+            x: input tensor of shape (batch-size, 3, 224, 224)
+
+        Returns:
+            Tensor of shape (batch-size, 3)
+        """
         x = self.conv1(x)
         x = self.bn1(x)
         x = self.relu(x)
@@ -67,5 +83,3 @@ class ResNet34(nn.Module):
         x = torch.flatten(x, start_dim=1)
         # Linear
         return self.linear(x)
-        # Softmax
-        #return self.dropout(x)

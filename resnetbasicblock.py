@@ -3,7 +3,18 @@ import torch.nn as nn
 
 
 class ResNetBasicBlock(nn.Module):
-    def __init__(self, in_channels, out_channels):
+    """
+    Implementation of a building block of ResNet architecture from the paper 'Deep Residual Learning for Image
+    Recognition' by He et al. 2015.
+    """
+    def __init__(self, in_channels: int, out_channels: int) -> None:
+        """
+        Initializes the ResNet block.
+
+        Args:
+            in_channels: number of input channels
+            out_channels: number of output channels
+        """
         super().__init__()
         stride = 2 if in_channels != out_channels else 1
         self.conv1 = nn.Conv2d(in_channels=in_channels, out_channels=out_channels, kernel_size=3, stride=stride, padding=1, bias=False)
@@ -22,8 +33,16 @@ class ResNetBasicBlock(nn.Module):
         else:
             self.sequential = nn.Identity()
 
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Forward pass for a ResNt block.
 
-    def forward(self, x):
+        Args:
+            x: input tensor of shape (batch-size, in_channels, height, width)
+
+        Returns:
+            Tensor of shape (batch-size, out_channels, height', width')
+        """
         x_ = self.conv1(x)
         x_ = self.bn1(x_)
         x_ = self.relu(x_)
