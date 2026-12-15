@@ -24,10 +24,14 @@ if __name__ == "__main__":
 
     # Load model
     model_name = "rn34_0.1_0.9_50"
-    model_path = f"model_weights/{model_name}.pth"
-    state_dict = torch.load(model_path)
     model = ResNet34()
+    model_path = f"model_weights/{model_name}.pth"
+    model_save_dict = torch.load(model_path)
+    state_dict = model_save_dict["state_dict"]
+    class_to_idx = model_save_dict["class_to_idx"]
     model.load_state_dict(state_dict)
+    if class_to_idx != val_dataset.class_to_idx:
+        print("Class Label missmatch!")
 
     # Set device
     if torch.backends.mps.is_available():
