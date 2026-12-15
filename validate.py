@@ -1,3 +1,5 @@
+"""Tests the model on the validation data."""
+
 from torchvision.datasets import ImageFolder
 from torch.utils.data import DataLoader
 from torchvision.transforms import transforms

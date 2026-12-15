@@ -1,3 +1,5 @@
+"""Starts the data-splitting and training process"""
+
 from data_loader import data_loader
 from resnet34 import ResNet34
 from model_train import train
