@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from resnetbasicblock import ResNetBasicBlock as rnbb
+from .resnetbasicblock import ResNetBasicBlock as rnbb
 
 class ResNet34(nn.Module):
     """

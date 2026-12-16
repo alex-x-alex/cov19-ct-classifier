@@ -59,11 +59,3 @@ def create_split_data(data_path_from: str, data_path_to: str, data_split: dict) 
     else:
         print("Data split already exists.\n")
 
-
-if __name__ == "__main__":
-    env_path = find_dotenv()
-    load_dotenv()
-    DATA_PATH_ORG = os.getenv("DATA_PATH_ORG")
-    DATA_PATH_SPLIT = os.getenv("DATA_PATH_SPLIT")
-    create_split_data(data_path_from=DATA_PATH_ORG, data_path_to=DATA_PATH_SPLIT,
-                      data_split={"train": .7, "test": .2, "val": .1})

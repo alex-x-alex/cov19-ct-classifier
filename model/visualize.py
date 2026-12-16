@@ -38,7 +38,7 @@ def visualize_losses(model_name: str) -> None:
     plt.xlabel("Epochs")
     plt.ylabel("Loss")
     plt.legend(loc="upper right")
-    plt.savefig(f"model_weights/model_losses/{model_name}_losses.png", dpi=150)
+    plt.savefig(f"model_weights/model_losses/{model_name}_losses.png", dpi=150) # Gets called from outside the package
 
 def visualize_cofusion_matrix(model_name: str, true_labels: list[float], pred_labels: list[float], label_dict: dict) -> None:
     """
@@ -58,8 +58,4 @@ def visualize_cofusion_matrix(model_name: str, true_labels: list[float], pred_la
     cm_display = ConfusionMatrixDisplay(cm, display_labels=list(label_dict.keys()))
     cm_display.plot()
     plt.title(f"Confusion Matrix - {model_name}")
-    plt.savefig(f"model_weights/model_losses/{model_name}_conf_mtx.png", dpi=150)
-
-if __name__ == "__main__":
-    model_name = "rn34_0.1_0.9"
-    visualize_losses(model_name=model_name)
+    plt.savefig(f"../model_weights/model_losses/{model_name}_conf_mtx.png", dpi=150)    # Gets called from inside the package

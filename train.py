@@ -1,11 +1,11 @@
 """Starts the data-splitting and training process"""
 
-from data_loader import data_loader
-from resnet34 import ResNet34
-from model_train import train
-from visualize import visualize_losses
+from model.data_loader import data_loader
+from model.resnet import ResNet34
+from model.model_train_loop import train
+from model.visualize import visualize_losses
 from dotenv import find_dotenv, load_dotenv
-from split_data import create_split_data
+from model.split_data import create_split_data
 import torch.nn as nn
 import torch.optim as optim
 import torch
@@ -15,7 +15,7 @@ if __name__ == '__main__':
     model = ResNet34()
     momentum = .9
     learning_rate = .1
-    epochs = 50
+    epochs = 1
     model_name = f"rn34_{learning_rate}_{momentum}_{epochs}"
     model_save_path = f"./model_weights/{model_name}.pth"
     model_losses_path = f"./model_weights/model_losses/{model_name}_losses.txt"

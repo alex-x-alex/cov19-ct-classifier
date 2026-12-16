@@ -1,7 +1,7 @@
 import torch
 import torchvision.transforms as transforms
 from PIL import Image
-from resnet34 import ResNet34
+from .resnet import ResNet34
 
 
 
@@ -17,7 +17,7 @@ def predict(img_path: str, model_name: str = "rn34_0.1_0.9_50") -> tuple[str, fl
         A tuple containing the predicted class label, the certainty and the image itself.
     """
 
-    model_path = f"../model_weights/{model_name}.pth"
+    model_path = f"./model_weights/{model_name}.pth"
     model = ResNet34()
 
     try:

@@ -4,7 +4,7 @@ from torchvision.datasets import ImageFolder
 from torch.utils.data import DataLoader
 from torchvision.transforms import transforms
 from dotenv import find_dotenv, load_dotenv
-from resnet34 import ResNet34
+from resnet import ResNet34
 from visualize import visualize_cofusion_matrix
 import torch.nn as nn
 import torch
@@ -25,9 +25,9 @@ if __name__ == "__main__":
     val_dataloader = DataLoader(val_dataset, batch_size=1, shuffle=False)
 
     # Load model
-    model_name = "rn34_0.1_0.9_50"
+    model_name = "rn34_0.1_0.9_1"
     model = ResNet34()
-    model_path = f"model_weights/{model_name}.pth"
+    model_path = f"../model_weights/{model_name}.pth"
     model_save_dict = torch.load(model_path)
     state_dict = model_save_dict["state_dict"]
     class_to_idx = model_save_dict["class_to_idx"]

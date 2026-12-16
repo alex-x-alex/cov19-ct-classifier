@@ -42,12 +42,3 @@ def data_loader(path: str, batch_size: int = 32) -> tuple[DataLoader, DataLoader
 
     return train_dl, test_dl
 
-
-if __name__ == '__main__':
-    env_path = find_dotenv()
-    load_dotenv(env_path)
-    data_path = os.getenv("DATA_PATH_SPLIT")
-    train_dataloader, test_dataloader = data_loader(
-        path=data_path,
-        batch_size=256
-    )

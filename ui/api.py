@@ -1,5 +1,5 @@
 import webview
-from predict import predict
+from model.predict import predict
 import base64
 from io import BytesIO
 
@@ -24,9 +24,3 @@ class Api:
         return {"pred": pred,
                 "cert": f"{(cert * 100)} %",
                 "img_b64": f"data:image/jpeg;base64,{img_string}"}
-
-
-if __name__ == "__main__":
-    api = Api()
-    webview.create_window("Api", "index.html", js_api=api)
-    webview.start() # Start UI
