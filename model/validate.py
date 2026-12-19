@@ -10,7 +10,11 @@ import torch.nn as nn
 import torch
 import os
 
-if __name__ == "__main__":
+
+def validate(model_name: str) -> tuple[list[int], list[int], dict]:
+    """
+    ...
+    """
     # Path for validation data
     env_path = find_dotenv()
     load_dotenv(env_path)
@@ -25,7 +29,6 @@ if __name__ == "__main__":
     val_dataloader = DataLoader(val_dataset, batch_size=1, shuffle=False)
 
     # Load model
-    model_name = "rn34_0.1_0.9_1"
     model = ResNet34()
     model_path = f"../model_weights/{model_name}.pth"
     model_save_dict = torch.load(model_path)
@@ -69,6 +72,12 @@ if __name__ == "__main__":
     #print(f"Validation Loss: {val_loss:.4f}")
 
     # Confusion Matrix
-    visualize_cofusion_matrix(model_name, true_labels, pred_labels, label_dict=val_dataset.class_to_idx)
+    label_dict = val_dataset.class_to_idx
+    visualize_cofusion_matrix(model_name, true_labels, pred_labels, label_dict=label_dict)
+
+    return true_labels, pred_labels, label_dict
 
 
+if __name__ == "__main__":
+    # Generate confusion matrix
+    _, _, _ = validate(model_name="rn34_0.1_0.9_1")

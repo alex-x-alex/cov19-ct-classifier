@@ -65,4 +65,4 @@ if __name__ == '__main__':
             f.write(f"{loss}\n")
 
     # Visualize Loses
-    visualize_losses(model_name=model_name)
+    visualize_losses(model_names=model_name)
