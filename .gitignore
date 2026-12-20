@@ -13,7 +13,9 @@ archive/
 .idea/
 
 # Model weights
-model_weights/
+model_weights/*
+!model_weights/model_losses/
+!model_weights/rn34_0.1_0.9_50.pth
 
 # Distribution / packaging
 .Python
