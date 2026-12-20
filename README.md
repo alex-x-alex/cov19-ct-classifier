@@ -32,11 +32,11 @@ Ning, W. et al. (2020) iCTCF: an integrative resource of chest computed tomograp
 To start the local running application, run **ui.py**. In the window paste a local path to a .jpg image and click predict.
 The model then classifies the image and returns the class and its probability.
 
-## Model Training
+### Model Training
 To train a new model, run **train.py**. It allows you to specify the momentum, learning rate and the number of epochs to train.
 The path to the dataset must be provided in a .env separately as "DATA_PATH_ORG". The data is copied into a new directory with a directory train, test and val.
 The path where the data split is supposed to be stored must also be provided in the .env file as "DATA_PATH".
 
-## Provided Model
+### Provided Model
 The model provided is the "rn34_0.1_0.9_50" model. Although only one model is provided, the evaluation was done on multiple different models.
 The evaluation can be found in the file "model_weights/model_losses/Evaluation.md"
